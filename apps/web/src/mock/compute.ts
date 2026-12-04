@@ -182,9 +182,9 @@ export function overviewOf(b: BidDB): BidOverview {
   for (const n of b.needs) supplements.push({ level: 'supplement', text: `추가 자료 요청: ${n}`, route: 'matrix' });
 
   const others: AttentionItem[] = [];
-  const unconf = fx.QUAL_CARD_IDS.filter((id) => { const c = cardsOf().find((x) => x.id === id); return c && usableCard(b, c) && c.status === 'unconfirmed'; }).length;
-  const qualUnconfirmed = b.fit ? unconf : 0;
-  if (qualUnconfirmed) others.push({ level: 'other', text: `미확인 카드 ${qualUnconfirmed}건이 자격 판단에 쓰였습니다`, route: '/profile' });
+  const qualIds = b.fit ? fx.QUAL_CARD_IDS.filter((id) => { const c = cardsOf().find((x) => x.id === id); return c && usableCard(b, c) && c.status === 'unconfirmed'; }) : [];
+  const qualUnconfirmed = qualIds.length;
+  if (qualUnconfirmed) others.push({ level: 'other', text: `미확인 카드 ${qualUnconfirmed}건(${qualIds.join(', ')})이 자격 판단에 쓰였습니다`, route: `/profile?focus=${qualIds.join(',')}` });
   const df = unconfirmedDefinite(b).length;
   if (df) others.push({ level: 'other', text: `미확인 근거에 기댄 확정 표현 ${df}건`, route: 'editor' });
   const incomplete = b.pages.filter((p) => !pageStatus(p).complete);
@@ -199,7 +199,7 @@ export function overviewOf(b: BidDB): BidOverview {
   if (b.themes && !cur.G3) undecided.push('G3');
   if (b.programs && !cur.G4) undecided.push('G4');
   if (b.rounds.length && !b.decisions.g5.submit) undecided.push('G5');
-  const next = nextAction({ disqualifyRisks: risks.length, undecided, unconfirmedQualCards: qualUnconfirmed, highOpen, incompleteHighPages: incompleteHigh });
+  const next = nextAction({ disqualifyRisks: risks.length, undecided, unconfirmedQualCards: qualUnconfirmed, unconfirmedQualCardIds: qualIds, highOpen, incompleteHighPages: incompleteHigh });
   if (next.kind === 'decision' && b.decisions.recheck.includes(undecided[0] as never)) next.label = `${undecided[0]} 재확인이 필요합니다`;
   if (!b.sources.some((x) => x.kind === 'RFP' && x.status !== 'failed')) { next.kind = 'other'; next.label = 'RFP를 등록하세요'; next.route = 'analysis'; }
   else if (!b.analysis) { next.kind = 'other'; next.label = 'RFP 분석을 실행하세요'; next.route = 'analysis'; }

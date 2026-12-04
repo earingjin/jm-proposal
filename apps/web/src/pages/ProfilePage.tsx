@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { isStale } from '@jm/shared';
 import type { BusinessArea, CapabilityCard, CardStatus, CardType, CardUsage, CardUsageRef } from '@jm/shared';
 import { api, ApiError } from '../api/client';
@@ -58,7 +59,7 @@ function CardForm({ initial, onClose, areas }: { initial?: Detail; onClose: () =
         ))}
         <Field label="증빙 위치"><input type="text" value={v.evidenceLoc as string} onChange={(e) => set('evidenceLoc', e.target.value)} placeholder="파일·쪽·문서명" /></Field>
         <Field label="용도"><select value={v.usage as string} onChange={(e) => set('usage', e.target.value)}>{USAGES.map((u) => <option key={u}>{u}</option>)}</select></Field>
-        <label className="row"><input type="checkbox" checked={v.externalAiAllowed as boolean} onChange={(e) => set('externalAiAllowed', e.target.checked)} /> 외부 AI 사용 가능</label>
+        <label className="row"><input type="checkbox" className="toggle" checked={v.externalAiAllowed as boolean} onChange={(e) => set('externalAiAllowed', e.target.checked)} /> 외부 AI 사용 가능</label>
       </div>
       {err && !Object.keys(err.fields).length && <div className="err-text mt1" role="alert">{err.message}</div>}
       <div className="row mt2"><button className="btn primary" onClick={submit} disabled={save.isPending}>저장</button><button className="btn" onClick={onClose}>취소</button></div>
@@ -109,6 +110,8 @@ function CardDetail({ id, areas, onClose }: { id: string; areas: BusinessArea[];
 }
 
 export default function ProfilePage() {
+  const [sp] = useSearchParams();
+  const focus = (sp.get('focus') ?? '').split(',').filter(Boolean); const from = sp.get('from');
   const [f, setF] = useState({ type: '', area: '', status: '', usage: '', entity: '' });
   const qs = Object.entries(f).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
   const areasQ = useGet<BusinessArea[]>('/profile/areas');
@@ -130,6 +133,16 @@ export default function ProfilePage() {
       )}</Async>}
 
       {tab === 'cards' && <>
+        {(focus.length > 0 || from) && (
+          <Banner tone="info">
+            <div className="row">
+              {from && <Link className="btn sm" to={`/bids/${from}/fit`}>← 입찰로 돌아가기</Link>}
+              {focus.length > 0 && <strong>이 입찰의 자격 판단에 쓰인 미확인 카드 {focus.length}건</strong>}
+            </div>
+            {focus.map((id) => { const c = (cardsQ.data ?? []).find((x) => x.id === id); return <div key={id} className="row mt1"><strong>{id}</strong><span>{c ? c.claim : '(필터에 가려져 목록에 없습니다)'}</span><button className="btn sm primary" onClick={() => setOpen(id)}>열어서 확인하기</button></div>; })}
+            {focus.length > 0 && <div className="small mt1">카드 상세에서 상태를 「확인됨」으로 바꾸고 확인자·확인일·증빙 위치를 입력하면 자격 판단에 반영됩니다. AI는 상태를 바꾸지 못하고 사람만 바꿀 수 있습니다.</div>}
+          </Banner>
+        )}
         {(conflicts.data ?? []).map((c) => <Banner key={c.key} tone="warning"><strong>수치 충돌</strong>: 「{c.key}」 값이 카드마다 다릅니다 — {c.cardIds.join(', ')} ({c.values.join(' ↔ ')})</Banner>)}
         <div className="row mb1">
           {sel('type', '유형', TYPES.map((t) => [t, t]))}{sel('area', '사업영역', areas.map((a) => [a.id, a.name]))}
@@ -140,7 +153,7 @@ export default function ProfilePage() {
         <Async q={cardsQ} empty="조건에 맞는 카드가 없습니다.">{(list) => (
           <div className="table-wrap"><table><thead><tr><th>id</th><th>유형</th><th>주장 문장</th><th>상태</th><th>용도</th><th>기준일</th><th>출처</th><th /></tr></thead>
             <tbody>{list.map((c) => (
-              <tr key={c.id} data-card={c.id}>
+              <tr key={c.id} data-card={c.id} style={focus.includes(c.id) ? { background: 'var(--mark)' } : undefined}>
                 <td className="nowrap">{c.id}</td><td>{c.type}</td>
                 <td>{c.claim}<div className="row mt1">
                   {c.entity === '관계사' && <Chip tone="secondary">관계사 · {c.entityName}</Chip>}

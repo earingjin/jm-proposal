@@ -4,7 +4,7 @@ import type { BidListItem } from '@jm/shared';
 import { useGet } from './api/hooks';
 import { config } from './config';
 import { CardProvider } from './components/refs';
-import { Modal } from './components/ui';
+import { Icon, Modal } from './components/ui';
 import DevPanel from './components/DevPanel';
 import Home from './pages/Home';
 import BidLayout from './pages/BidLayout';
@@ -21,10 +21,10 @@ function Header() {
   return (
     <header className="header">
       <div className="header-in">
-        <Link to="/" className="logo en">JM 제안 워크스페이스</Link>
+        <Link to="/" className="logo" aria-label="제이엠커리어 제안 워크스페이스 홈"><img src="/jm-symbol.png" alt="" /><span className="wm"><b>제이엠커리어</b><i>JM CAREER</i></span><span className="sub">제안 워크스페이스</span></Link>
         <nav className="nav" aria-label="주 메뉴">
-          <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>홈</NavLink>
-          <NavLink to="/profile" className={({ isActive }) => (isActive ? 'active' : '')}>역량 프로파일</NavLink>
+          <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}><Icon name="home" /> 홈</NavLink>
+          <NavLink to="/profile" className={({ isActive }) => (isActive ? 'active' : '')}><Icon name="user" /> 역량 프로파일</NavLink>
         </nav>
         <select aria-label="입찰 선택" value={bidId ?? ''} onChange={(e) => e.target.value && nav(`/bids/${e.target.value}`)} style={{ width: 280 }}>
           <option value="">입찰 선택…</option>
@@ -32,7 +32,7 @@ function Header() {
         </select>
         <span className="right" />
         <span className={`mode-badge ${config.apiMode}`} data-testid="mode-badge" title="환경 설정(.env)의 VITE_API_MODE로 바꿉니다">{config.apiMode === 'mock' ? '목업' : '실제'}</span>
-        <button className="btn sm" onClick={() => setDev(true)}>설정</button>
+        <button className="btn sm" onClick={() => setDev(true)}><Icon name="settings" size={16} /> 설정</button>
       </div>
       {dev && <Modal title="설정" onClose={() => setDev(false)} wide>
         <p className="small muted">API 모드: <strong>{config.apiMode === 'mock' ? '목업(픽스처)' : '실제 서버'}</strong> — 바꾸려면 <code>apps/web/.env</code>의 <code>VITE_API_MODE</code>를 수정하고 다시 실행하세요.</p>

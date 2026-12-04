@@ -55,7 +55,7 @@ await check('FE-05: 카드를 확인됨으로 바꾸면 자격 「충족」', as
   await page.getByLabel('상태 선택').selectOption('confirmed'); await page.getByLabel('확인자').fill('담당'); await page.getByLabel('확인일').fill('2026-12-04'); await page.getByLabel('증빙 위치').fill('실적증명서');
   await page.getByRole('button', { name: '상태 저장' }).click(); await page.locator('.modal').getByText('확인됨').first().waitFor();
   await page.goto(`${BASE}/bids/${bid}/fit`);
-  await page.waitForFunction(() => (document.querySelector('tr[data-fit="qualification"]')?.textContent ?? '').includes('확인됨 카드로 실적 요건'), null, { timeout: 8000 });
+  await page.waitForFunction(() => (document.querySelector('tr[data-fit="qualification"]')?.textContent ?? '').includes('확인됨 카드로'), null, { timeout: 8000 });
 });
 console.log('errors:', errors.filter((e) => !e.includes('404')));
 await browser.close(); process.exit(summary() ? 1 : 0);

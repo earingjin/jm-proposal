@@ -25,8 +25,8 @@ export default function DevPanel({ bidId }: { bidId?: string }) {
       <div className="row">
         <label className="row">목록 상태 <select aria-label="목록 상태" value={sc.list} onChange={(e) => upd({ list: e.target.value as ListState })} style={{ width: 160 }}>
           <option value="normal">정상</option><option value="empty">빈 상태</option><option value="loading">불러오는 중</option><option value="error">오류</option></select></label>
-        <label className="row"><input type="checkbox" checked={sc.jobFail} onChange={(e) => upd({ jobFail: e.target.checked })} /> AI 작업 실패</label>
-        <label className="row"><input type="checkbox" checked={sc.partialExtract} onChange={(e) => upd({ partialExtract: e.target.checked })} /> 자료 부분 추출</label>
+        <label className="row"><input type="checkbox" className="toggle" checked={sc.jobFail} onChange={(e) => upd({ jobFail: e.target.checked })} /> AI 작업 실패</label>
+        <label className="row"><input type="checkbox" className="toggle" checked={sc.partialExtract} onChange={(e) => upd({ partialExtract: e.target.checked })} /> 자료 부분 추출</label>
       </div>
       <h3 className="mt1">시험 반례 {bidId ? '(현재 입찰에 적용)' : '(첫 입찰에 적용)'}</h3>
       <div className="row">

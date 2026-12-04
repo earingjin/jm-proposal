@@ -50,3 +50,23 @@ export function Banner({ tone, children }: { tone: 'error' | 'warning' | 'info' 
 export const fmtDate = (s?: string) => (s ? s.slice(0, 10) : '-');
 export const fmtTime = (s?: string) => (s ? new Date(s).toLocaleString('ko-KR', { hour12: false }) : '-');
 export const won = (n: number) => `${n.toLocaleString('ko-KR')}천원`;
+
+/** 아이콘 시스템(보드 06): 24px 격자, 2px 선, 둥근 끝. 색은 currentColor */
+const ICONS: Record<string, string> = {
+  home: 'M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5',
+  job: 'M4 8h16v11H4zM9 8V5.5h6V8M4 13h16',
+  edu: 'M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.7V16c1.4 1.3 3.2 2 5.5 2s4.1-.7 5.5-2v-4.3',
+  calendar: 'M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4',
+  chart: 'M5 20v-6M10 20V9M15 20v-9M20 20V5',
+  doc: 'M6 3.5h8l4 4V20.5H6zM14 3.5v4h4M9 12h6M9 16h6',
+  bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5h4',
+  settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l1.8-1-1.5-2.6-2 .6a7 7 0 0 0-1.5-.9L15.4 6h-3l-.4 2.1a7 7 0 0 0-1.5.9l-2-.6L7 10.1 8.8 12l-1.8 1.9L8.5 16.5l2-.6c.5.4 1 .7 1.5.9l.4 2.1h3l.4-2.1c.5-.2 1-.5 1.5-.9l2 .6 1.5-2.6z',
+  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2-2.5 3.6M12 17.2v.1',
+  check: 'M5 12.5 10 17.5 19 7',
+  arrow: 'M9 5l7 7-7 7',
+};
+export type IconName = keyof typeof ICONS;
+export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
+  return <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[name]} /></svg>;
+}

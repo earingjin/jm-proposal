@@ -1,9 +1,15 @@
-/* 디자인 토큰 — 글꼴·색·간격은 이 파일에만 둔다 (PLAN v1.0 8.3). 화면 코드에는 색상값을 직접 쓰지 않는다. */
+/* 디자인 토큰 — 글꼴·색·간격은 이 파일에만 둔다 (PLAN v1.0 8.3, docs/제이엠커리어 시스템보드.png — 디자인 시스템 v1.0). 화면 코드에는 색상값을 직접 쓰지 않는다. */
 :root {
   --font-ko: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
   --font-en: 'Hanken Grotesk', 'Pretendard', sans-serif;
 
   --primary: #1F3B8F;
+  --primary-hover: #3A55AE;
+  --primary-active: #172C6B;
+  --primary-disabled: #C9D1EC;
+  --secondary-hover: #A07CF8;
+  --secondary-active: #6D3FD9;
+  --secondary-disabled: #DDD0FB;
   --primary-soft: #E8ECF8;
   --secondary: #8B5CF6;
   --secondary-soft: #F1EBFE;
@@ -29,8 +35,17 @@
   --mark: #FFF3B0;
 
   --sp-1: 8px; --sp-2: 16px; --sp-3: 24px; --sp-4: 32px; --sp-5: 40px; --sp-6: 48px;
-  --radius: 8px; --radius-sm: 4px; --radius-pill: 999px;
+  --radius: 8px; --radius-lg: 12px; --radius-sm: 4px; --radius-pill: 999px;
   --container: 1200px;
   --shadow: 0 1px 2px rgba(20, 24, 36, 0.08), 0 4px 12px rgba(20, 24, 36, 0.06);
-  --fs-body: 14px; --fs-sm: 13px; --fs-h1: 24px; --fs-h2: 18px; --fs-h3: 15px;
+  /* 타이포 스케일: 크기/행간 (보드 04). 업무 화면은 화면 제목=Heading 3, 섹션=Title, 소제목=Body Large */
+  --fs-display: 40px; --lh-display: 52px;   /* Heading 1 (B) */
+  --fs-h2x: 32px; --lh-h2x: 44px;           /* Heading 2 (B) */
+  --fs-h1: 24px; --lh-h1: 36px;             /* Heading 3 (SB) — 화면 제목 */
+  --fs-h2: 20px; --lh-h2: 30px;             /* Title (SB) — 섹션 제목 */
+  --fs-h3: 16px; --lh-h3: 26px;             /* Body Large — 카드 제목 */
+  --fs-body: 14px; --lh-body: 22px;         /* Body (R) */
+  --fs-sm: 13px; --lh-sm: 20px;
+  --fs-cap: 12px; --lh-cap: 18px;           /* Caption (R) */
+  --fw-b: 700; --fw-sb: 600; --fw-r: 400;
 }

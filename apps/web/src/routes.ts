@@ -20,6 +20,7 @@ export const STAGE_STATUS_LABEL: Record<string, { text: string; tone: 'neutral' 
 };
 /** 서버가 주는 화면 이름(예: 'outline')이나 절대 경로를 실제 경로로 바꾼다 */
 export function routeFor(bidId: string, key: string): string {
+  if (key.startsWith('/profile')) return `${key}${key.includes('?') ? '&' : '?'}from=${bidId}`; // 돌아올 입찰
   if (key.startsWith('/')) return key;
   if (key === 'overview') return `/bids/${bidId}`;
   return `/bids/${bidId}/${key}`;
