@@ -279,13 +279,15 @@ export function exitCriteria(i: ExitInput): ExitCriterion[] {
 // ---------- 다음 할 일 (FE-17) ----------
 export interface NextInput {
   disqualifyRisks: number; undecided: string[]; unconfirmedQualCards: number; highOpen: number; incompleteHighPages: number;
+  /** 자격 판단에 쓰인 미확인 카드 id. 있으면 안내 문구에 id를 넣고 프로파일 화면에서 그 카드를 강조한다 */
+  unconfirmedQualCardIds?: string[];
 }
 export interface NextAction { kind: 'risk' | 'decision' | 'card' | 'comment' | 'page' | 'other'; label: string; route: string }
 /** 우선순위: 실격 위험 → 미결정 G → 미확인 자격 카드 → 높음 미해결 → 미완성 고배점 페이지 → 기타 */
 export function nextAction(i: NextInput): NextAction {
   if (i.disqualifyRisks > 0) return { kind: 'risk', label: `감점·실격 위험 ${i.disqualifyRisks}건을 먼저 해결하세요`, route: 'outline' };
   if (i.undecided.length > 0) return { kind: 'decision', label: `${i.undecided[0]} 결정이 필요합니다`, route: decisionRoute(i.undecided[0]) };
-  if (i.unconfirmedQualCards > 0) return { kind: 'card', label: `미확인 카드 ${i.unconfirmedQualCards}건이 자격 판단에 쓰였습니다 → 카드 확인하기`, route: '/profile' };
+  if (i.unconfirmedQualCards > 0) return { kind: 'card', label: `미확인 카드 ${i.unconfirmedQualCards}건${i.unconfirmedQualCardIds?.length ? `(${i.unconfirmedQualCardIds.join(', ')})` : ''}이 자격 판단에 쓰였습니다 → 카드 확인하기`, route: i.unconfirmedQualCardIds?.length ? `/profile?focus=${i.unconfirmedQualCardIds.join(',')}` : '/profile' };
   if (i.highOpen > 0) return { kind: 'comment', label: `미처리 높음 의견 ${i.highOpen}건을 처리하세요`, route: 'comments' };
   if (i.incompleteHighPages > 0) return { kind: 'page', label: `미완성 고배점 페이지 ${i.incompleteHighPages}건을 완성하세요`, route: 'editor' };
   return { kind: 'other', label: '제출 준비 화면에서 종료 기준을 확인하세요', route: 'submit' };

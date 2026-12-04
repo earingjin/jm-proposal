@@ -206,3 +206,12 @@ describe('페이지·테마·신규사업 구조', () => {
     expect(themeAllPass({ checks: [c('fail'), c('pass'), c('pass'), c('pass')] })).toBe(false);
   });
 });
+
+describe('nextAction 미확인 카드 안내', () => {
+  const base = { disqualifyRisks: 0, undecided: [], unconfirmedQualCards: 1, highOpen: 0, incompleteHighPages: 0 };
+  it('카드 id를 문구에 넣고 프로파일 화면에서 그 카드를 강조하는 경로를 준다', () => {
+    const n = nextAction({ ...base, unconfirmedQualCardIds: ['CARD-PER-002'] });
+    expect(n.label).toContain('CARD-PER-002'); expect(n.route).toBe('/profile?focus=CARD-PER-002');
+  });
+  it('id가 없으면 기존 경로로 둔다', () => { expect(nextAction(base).route).toBe('/profile'); });
+});

@@ -11,7 +11,10 @@
     "dev": "npm run dev -w @jm/web",
     "build": "npm run build -w @jm/web",
     "test": "npm run test -w @jm/shared",
-    "typecheck": "npm run typecheck -w @jm/web && npm run typecheck -w @jm/shared"
+    "typecheck": "npm run typecheck -w @jm/web && npm run typecheck -w @jm/shared && npm run typecheck -w @jm/server",
+    "server": "npm run start -w @jm/server",
+    "e2e": "node e2e/run.mjs",
+    "test:server": "npm run test -w @jm/server"
   },
   "devDependencies": {
     "playwright-core": "^1.65.2"

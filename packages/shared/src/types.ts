@@ -114,6 +114,14 @@ export interface Analysis {
   kpis: Kpi[];
   generatedAt?: string;
   diffs?: AnalysisDiff[]; // 재분석 때 사람이 고친 항목과 새 분석의 차이
+  rules?: AnalysisRules; // 규칙 검사 기준값(RFP에서 읽은 값). 코드에 박지 않는다 (PRD 10장 확장성)
+}
+export interface AnalysisRules extends Partial<BidSettings> {
+  taskQuantities?: { label: string; keyword: string; min: number; unit?: string }[]; // 과업 수량: 키워드 + 최소 횟수
+  kickoffDays?: number; // 착수보고 기한(일)
+  compareYears?: string; // 비교연도 예: 2024·2025
+  periodYears?: number; // 실적 기간(년)
+  facts?: { label: string; pattern: string; value: string }[]; // 본문 수치 일치 검사
 }
 export interface AnalysisDiff { kind: AnalysisKind; itemId: string; human: string; ai: string }
 export type AnalysisKind = 'purpose' | 'hotButtons' | 'checklists' | 'requirements' | 'evalItems' | 'kpis';
@@ -259,6 +267,8 @@ export interface ReviewRound {
   expertChecked: boolean;
   expertNote: string;
   source: Source;
+  aiPrediction?: boolean; // 모의 평가는 AI 예측이다 (표시 필수)
+  unstable?: string[]; // 두 번 채점해 두 구간 이상 달라진 항목 (S07)
 }
 export type CommentSource = '모의 평가' | '경쟁사' | '근거 검증' | '규칙' | '리허설';
 export type CommentStatus = '미처리' | '채택' | '수정' | '기각';
@@ -320,6 +330,7 @@ export interface Job {
   progress?: number;
   error?: string;
   params?: Record<string, string>;
+  warnings?: string[];
 }
 export type ExportKind = 'pptx' | 'docx' | 'crosswalk' | 'script';
 export interface ExportFile { stale?: boolean; id: string; kind: ExportKind; fileName: string; createdAt: string; basedOn: string; review: boolean; basedOnVersions: Record<string, number> }
