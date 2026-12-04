@@ -1,0 +1,36 @@
+/* 디자인 토큰 — 글꼴·색·간격은 이 파일에만 둔다 (PLAN v1.0 8.3). 화면 코드에는 색상값을 직접 쓰지 않는다. */
+:root {
+  --font-ko: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --font-en: 'Hanken Grotesk', 'Pretendard', sans-serif;
+
+  --primary: #1F3B8F;
+  --primary-soft: #E8ECF8;
+  --secondary: #8B5CF6;
+  --secondary-soft: #F1EBFE;
+  --tertiary: #F59E08;
+  --success: #10B981;
+  --success-soft: #DDF6EC;
+  --info: #0EA5E9;
+  --info-soft: #DFF3FC;
+  --warning: #F97316;
+  --warning-soft: #FEE9DA;
+  --error: #EF4444;
+  --error-soft: #FDE3E3;
+  --neutral: #6B7280;
+  --neutral-soft: #F1F2F4;
+
+  --text: #1B1F2A;
+  --text-sub: #4B5262;
+  --line: #DADDE4;
+  --bg: #F6F7FA;
+  --surface: #FFFFFF;
+  --on-color: #FFFFFF;
+  --overlay: rgba(20, 24, 36, 0.45);
+  --mark: #FFF3B0;
+
+  --sp-1: 8px; --sp-2: 16px; --sp-3: 24px; --sp-4: 32px; --sp-5: 40px; --sp-6: 48px;
+  --radius: 8px; --radius-sm: 4px; --radius-pill: 999px;
+  --container: 1200px;
+  --shadow: 0 1px 2px rgba(20, 24, 36, 0.08), 0 4px 12px rgba(20, 24, 36, 0.06);
+  --fs-body: 14px; --fs-sm: 13px; --fs-h1: 24px; --fs-h2: 18px; --fs-h3: 15px;
+}

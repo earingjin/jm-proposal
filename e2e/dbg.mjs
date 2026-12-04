@@ -1,0 +1,14 @@
+import { launch, BASE } from './lib.mjs';
+const { browser, page } = await launch();
+await page.goto(BASE); await page.getByRole('button', { name: '예시자료로 시작' }).click(); await page.waitForURL(/analysis/);
+const bid = page.url().match(/BID-\d+/)[0];
+await page.getByRole('button', { name: '분석 실행' }).click(); await page.getByRole('heading', { name: '사업 목적' }).waitFor({ timeout: 10000 });
+await page.goto(`${BASE}/bids/${bid}/fit`);
+await page.getByRole('button', { name: '적합도 판정 실행' }).click(); await page.locator('tr[data-fit]').first().waitFor({ timeout: 10000 });
+await page.goto(BASE + '/profile'); await page.locator('tr[data-card="CARD-PER-001"]').getByRole('button', { name: '상세' }).click();
+await page.getByLabel('상태 선택').selectOption('confirmed'); await page.getByLabel('확인자').fill('담당'); await page.getByLabel('확인일').fill('2026-12-04'); await page.getByLabel('증빙 위치').fill('실적증명서');
+await page.getByRole('button', { name: '상태 저장' }).click(); await page.waitForTimeout(1000);
+console.log(await page.locator('.modal').innerText());
+await page.goto(`${BASE}/bids/${bid}/fit`); await page.waitForTimeout(1500);
+console.log(await page.locator('tr[data-fit="qualification"]').innerText());
+await browser.close();

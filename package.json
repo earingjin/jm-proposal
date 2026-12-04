@@ -1,0 +1,19 @@
+{
+  "name": "jm-proposal",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "fixtures"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @jm/web",
+    "build": "npm run build -w @jm/web",
+    "test": "npm run test -w @jm/shared",
+    "typecheck": "npm run typecheck -w @jm/web && npm run typecheck -w @jm/shared"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

@@ -1,0 +1,1 @@
+{ "name": "@jm/fixtures", "private": true, "version": "0.1.0", "type": "module", "main": "tourism-2026/index.ts", "types": "tourism-2026/index.ts", "dependencies": { "@jm/shared": "*" } }
